@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-basic",
+  "instance": "evals/dev/d-flow-basic.json",
+  "approval": {
+    "status": "development_fixture",
+    "by": null,
+    "note": "合成开发集。情景值仅用于测试。"
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "kind": "baseline"
+    },
+    {
+      "id": "optimized",
+      "kind": "phase2"
+    }
+  ],
+  "repetitions": 1,
+  "base_seed": 20261206,
+  "timeout_seconds": 30,
+  "scenarios": [
+    {
+      "id": "base",
+      "kind": "base",
+      "reason": "原有向网络的合成参数作为配对基准。",
+      "changes": []
+    },
+    {
+      "id": "edge-reduced",
+      "kind": "stress",
+      "reason": "x 到终端的容量从 4 减至 2，检验重新路由。",
+      "changes": [
+        {
+          "path": "/data/arcs/4/capacity",
+          "op": "set",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "node-x-out",
+      "kind": "stress",
+      "reason": "节点 x 停用。将其四条入出弧归零，检验所需的总供需是否仍可满足。",
+      "changes": [
+        {
+          "path": "/data/arcs/0/capacity",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "path": "/data/arcs/2/capacity",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "path": "/data/arcs/4/capacity",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "path": "/data/arcs/6/capacity",
+          "op": "set",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

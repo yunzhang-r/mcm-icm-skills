@@ -1,0 +1,171 @@
+{
+  "case_id": "phase4-practice",
+  "source": "evals/dev/phase4/paper.tex",
+  "summary": "templates/paper/summary.tex",
+  "bibliography": "evals/dev/phase4/references.bib",
+  "figure_manifest": "runs/phase4-final-figures/figure_manifest.json",
+  "figures": [
+    "baseline",
+    "network",
+    "sensitivity",
+    "demand-scan"
+  ],
+  "year": 2027,
+  "control_number": "0000000",
+  "scope": "synthetic_practice",
+  "claims": [
+    {
+      "macro": "BOpt",
+      "source": "runs/phase2-b/solve_result.json",
+      "pointer": "/objective",
+      "sentence": "B nominal optimum: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "DOpt",
+      "source": "runs/phase2-d/solve_result.json",
+      "pointer": "/objective",
+      "sentence": "D nominal optimum: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "BBase",
+      "source": "runs/phase3-experiment-b/metrics.csv",
+      "where": {
+        "scenario_id": "base",
+        "method": "baseline",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "B nominal baseline: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "BDemand",
+      "source": "runs/phase3-experiment-b/metrics.csv",
+      "where": {
+        "scenario_id": "demand-up",
+        "method": "optimized",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "B higher-demand optimum: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "BDemandBase",
+      "source": "runs/phase3-experiment-b/metrics.csv",
+      "where": {
+        "scenario_id": "demand-up",
+        "method": "baseline",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "B higher-demand baseline: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "DBase",
+      "source": "runs/phase3-experiment-d/metrics.csv",
+      "where": {
+        "scenario_id": "base",
+        "method": "baseline",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "D nominal baseline: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "DStressBase",
+      "source": "runs/phase3-experiment-d/metrics.csv",
+      "where": {
+        "scenario_id": "edge-reduced",
+        "method": "baseline",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "D weaker-arc baseline: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "DStress",
+      "source": "runs/phase3-experiment-d/metrics.csv",
+      "where": {
+        "scenario_id": "edge-reduced",
+        "method": "optimized",
+        "repetition": "1"
+      },
+      "field": "objective",
+      "sentence": "D weaker-arc optimum: {value} cost units.",
+      "format": "g"
+    },
+    {
+      "macro": "SobolX",
+      "source": "runs/phase3-sobol/sensitivity_indices.csv",
+      "where": {
+        "parameter": "x"
+      },
+      "field": "ST",
+      "sentence": "Sobol total-order estimate for X: {value}.",
+      "format": ".5f"
+    },
+    {
+      "macro": "SobolY",
+      "source": "runs/phase3-sobol/sensitivity_indices.csv",
+      "where": {
+        "parameter": "y"
+      },
+      "field": "ST",
+      "sentence": "Sobol total-order estimate for Y: {value}.",
+      "format": ".5f"
+    }
+  ],
+  "additional_evidence": [
+    {
+      "source": "runs/phase4-fixed-d/fixed_stress.json",
+      "pointer": "/records/1/status",
+      "expected": "fixed_infeasible"
+    },
+    {
+      "source": "runs/phase3-experiment-d/metrics.csv",
+      "where": {
+        "scenario_id": "node-x-out",
+        "method": "optimized",
+        "repetition": "1"
+      },
+      "field": "status",
+      "expected": "infeasible"
+    }
+  ],
+  "table_rows": [
+    {
+      "row_prefix": "B Nominal Optimal",
+      "claims": [
+        "BBase",
+        "BOpt"
+      ]
+    },
+    {
+      "row_prefix": "B Higher demand Optimal",
+      "claims": [
+        "BDemandBase",
+        "BDemand"
+      ]
+    },
+    {
+      "row_prefix": "D Nominal Optimal",
+      "claims": [
+        "DBase",
+        "DOpt"
+      ]
+    },
+    {
+      "row_prefix": "D Weaker arc Optimal",
+      "claims": [
+        "DStressBase",
+        "DStress"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "case_id": "b-facility-shortage",
+  "kind": "facility-location",
+  "data": {
+    "facilities": [
+      {
+        "id": "site-a",
+        "capacity": 4,
+        "opening_cost": 1
+      },
+      {
+        "id": "site-b",
+        "capacity": 2,
+        "opening_cost": 1
+      }
+    ],
+    "customers": [
+      {
+        "id": "zone-1",
+        "demand": 2
+      },
+      {
+        "id": "zone-2",
+        "demand": 3
+      },
+      {
+        "id": "zone-3",
+        "demand": 2
+      }
+    ],
+    "unit_costs": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

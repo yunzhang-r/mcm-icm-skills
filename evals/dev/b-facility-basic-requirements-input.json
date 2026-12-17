@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "case_id": "b-facility-basic",
+  "subtasks": [
+    {
+      "id": "B1",
+      "statement": "建立总启用费用与配送费用之和最小的设施选址模型。",
+      "source": {
+        "start": 31,
+        "end": 31
+      },
+      "acceptance": [
+        "明确启用与唯一分配决策、目标和容量。",
+        "配送费用按服务箱数乘单位费，固定费按启用点计一次。"
+      ]
+    },
+    {
+      "id": "B2",
+      "statement": "报告开放点、分配、负载和费用构成。",
+      "source": {
+        "start": 32,
+        "end": 32
+      },
+      "acceptance": [
+        "每个片区有一个服务点，负载按箱汇总。",
+        "固定费与配送费分项可核算。"
+      ]
+    },
+    {
+      "id": "B3",
+      "statement": "给出可复核的最优性依据，并按证据陈述结果。",
+      "source": {
+        "start": 33,
+        "end": 33
+      },
+      "acceptance": [
+        "区分已证最优与当前可行。"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "每个片区的全部需求由唯一开放点承担。",
+      "source": {
+        "start": 3,
+        "end": 3
+      }
+    },
+    {
+      "id": "C2",
+      "statement": "开放点的总供应量不超过各点最大处理能力。",
+      "source": {
+        "start": 7,
+        "end": 11
+      }
+    },
+    {
+      "id": "C3",
+      "statement": "任一开放点可向所有片区配送。",
+      "source": {
+        "start": 21,
+        "end": 21
+      }
+    }
+  ],
+  "data_needs": [
+    {
+      "id": "D1",
+      "description": "候选点容量、片区需求",
+      "unit": "箱"
+    },
+    {
+      "id": "D2",
+      "description": "点位固定启用费",
+      "unit": "合成货币单位"
+    },
+    {
+      "id": "D3",
+      "description": "以供给点为行、片区为列的配送费矩阵",
+      "unit": "合成货币单位/箱"
+    }
+  ],
+  "ambiguities": []
+}

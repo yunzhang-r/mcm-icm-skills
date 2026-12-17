@@ -1,0 +1,53 @@
+% Reusable passage. The host needs graphicx, and the numbers in values.tex.
+% Replace the actions, evidence and limits together for a different model.
+\input{values.tex}
+\section*{When should two warehouses share an order?}
+
+\textbf{Recommendation.}
+Split the second district's order if the coordination fee is below
+\(\FeeTie\) cost units. At or above that fee, keep all orders intact.
+At the break-even point, both plans cost \(\WholeCost\) units.
+We favor intact orders there because they require no handoff.
+
+\medskip
+\textbf{Where the savings come from.}
+Warehouses A and B can ship five and four boxes, respectively.
+Under \emph{Whole}, A serves districts 1 and 3, while B serves district 2.
+Under \emph{Share}, B takes both boxes for district 3, saving eight units
+in freight. To free space at B, A takes one box for district 2 at an
+extra cost of three. The net saving before coordination is \(\FeeTie\) units.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+District & Boxes required & Cost per box from A & Cost per box from B\\
+\hline
+1 & 3 & 1 & 4\\
+2 & 3 & 4 & 1\\
+3 & 2 & 5 & 1\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{comparison.pdf}
+\caption{Total cost for two feasible plans in the synthetic example.
+Markers show the evaluated fees. At the dotted line, sharing one order
+uses up the entire shipping saving.}
+\label{fig:fee-comparison}
+\end{figure}
+
+\textbf{Why the decision changes.}
+Enumerating all \(\Plans\) feasible allocations gives a minimum shipping
+cost of \(\SharedCost\) units with splitting and \(\WholeCost\) without it.
+Share reaches the lower cost by splitting just one order. Any plan that
+splits more orders pays at least as much for shipping and coordinates more
+handoffs. For a nonnegative fee \(k\) per split order, the minimum total cost is
+\[
+  C(k)=\min\{\SharedCost+k,\;\WholeCost\}.
+\]
+This explains the crossing in Figure~\ref{fig:fee-comparison}.
+If A can ship only four boxes, neither warehouse can serve two whole
+orders. The intact plan then becomes infeasible and the price rule no
+longer applies.

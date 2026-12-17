@@ -1,0 +1,4 @@
+interface:
+  display_name: "实验与敏感性分析"
+  short_description: "设计并运行情景对比和敏感性分析，区分固定方案与调整后的结果。"
+  default_prompt: "用 $experiment-runner 设计一个压力实验，说明哪些决策可以在情景变化后调整。"

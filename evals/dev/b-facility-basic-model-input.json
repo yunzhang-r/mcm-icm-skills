@@ -1,0 +1,24 @@
+{
+  "assumptions": [],
+  "links": [
+    {
+      "model_item": "二元启用、唯一分配及启用联动",
+      "requirement_ids": [
+        "B1",
+        "C1"
+      ]
+    },
+    {
+      "model_item": "设施处理能力上限",
+      "requirement_ids": [
+        "C2"
+      ]
+    },
+    {
+      "model_item": "全部候选分配边",
+      "requirement_ids": [
+        "C3"
+      ]
+    }
+  ]
+}

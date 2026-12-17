@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "case_id": "lp-bounded",
+  "kind": "linear-program",
+  "data": {
+    "sense": "min",
+    "variables": [
+      {
+        "id": "x",
+        "lower": 0,
+        "upper": null
+      },
+      {
+        "id": "y",
+        "lower": 0,
+        "upper": null
+      }
+    ],
+    "objective": [
+      -3,
+      -2
+    ],
+    "constraints": [
+      {
+        "id": "total",
+        "coefficients": [
+          1,
+          1
+        ],
+        "sense": "le",
+        "rhs": 4
+      },
+      {
+        "id": "x-limit",
+        "coefficients": [
+          1,
+          0
+        ],
+        "sense": "le",
+        "rhs": 2
+      }
+    ]
+  }
+}

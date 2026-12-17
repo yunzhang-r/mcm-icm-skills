@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-shortage",
+  "kind": "min-cost-flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "supply": 4
+      },
+      {
+        "id": "a",
+        "supply": 0
+      },
+      {
+        "id": "b",
+        "supply": 0
+      },
+      {
+        "id": "t",
+        "supply": -4
+      }
+    ],
+    "arcs": [
+      {
+        "id": "s-a",
+        "tail": "s",
+        "head": "a",
+        "capacity": 4,
+        "unit_cost": 1
+      },
+      {
+        "id": "a-t",
+        "tail": "a",
+        "head": "t",
+        "capacity": 3,
+        "unit_cost": 2
+      },
+      {
+        "id": "s-b",
+        "tail": "s",
+        "head": "b",
+        "capacity": 2,
+        "unit_cost": 1
+      },
+      {
+        "id": "b-a",
+        "tail": "b",
+        "head": "a",
+        "capacity": 2,
+        "unit_cost": 1
+      }
+    ]
+  }
+}

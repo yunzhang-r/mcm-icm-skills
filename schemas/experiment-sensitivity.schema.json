@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "method": {
+      "enum": [
+        "morris",
+        "sobol"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967294
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 128
+    },
+    "independent": {
+      "const": true
+    },
+    "distribution": {
+      "const": "uniform"
+    },
+    "deterministic": {
+      "const": true
+    },
+    "assumptions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "lower",
+          "upper"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 8
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 600
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "method",
+    "seed",
+    "sample_size",
+    "independent",
+    "distribution",
+    "deterministic",
+    "assumptions",
+    "parameters",
+    "script",
+    "timeout_seconds"
+  ],
+  "additionalProperties": false
+}

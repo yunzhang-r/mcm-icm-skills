@@ -1,0 +1,113 @@
+{
+  "b-facility-basic": {
+    "status": "optimal",
+    "objective": 18,
+    "optimum_count": 1,
+    "witness": {
+      "open_sites": [
+        "site-a",
+        "site-b"
+      ],
+      "assignments": {
+        "zone-1": "site-a",
+        "zone-2": "site-b",
+        "zone-3": "site-a"
+      }
+    },
+    "explanation": "A、B 同开时运费最低为 7，总成本 18。A、C 同开时运费最低为 10，总成本 19。B、C 同开时运费最低为 17，总成本 25。三处全开的固定费为 14，运费至少 7。单处容量不足。"
+  },
+  "b-facility-tie": {
+    "status": "optimal",
+    "objective": 9,
+    "optimum_count": 2,
+    "witnesses": [
+      {
+        "open_sites": [
+          "site-a"
+        ],
+        "assignments": {
+          "zone-1": "site-a",
+          "zone-2": "site-a"
+        }
+      },
+      {
+        "open_sites": [
+          "site-b"
+        ],
+        "assignments": {
+          "zone-1": "site-b",
+          "zone-2": "site-b"
+        }
+      }
+    ],
+    "explanation": "两处之一即可承接全部需求。总运费恒为 5，单处启用费为 4。"
+  },
+  "b-facility-indivisible": {
+    "status": "infeasible",
+    "explanation": "两个 3 单位需求须分别放入容量为 4 的两处设施，两边各余 1，无法再放入不可分割的 2 单位需求。"
+  },
+  "b-facility-shortage": {
+    "status": "infeasible",
+    "explanation": "所有候选设施的总容量为 6，总需求为 7。"
+  },
+  "d-flow-basic": {
+    "status": "optimal",
+    "objective": 21,
+    "optimum_count": 1,
+    "witness": {
+      "a-x": 3,
+      "a-y": 1,
+      "b-x": 0,
+      "b-y": 2,
+      "x-t": 3,
+      "y-t": 3,
+      "x-y": 0
+    },
+    "explanation": "所有送达单位支付终端边费用 2，总计 12。A 最少支付 3×1+1×4=7，B 最少支付 2×1=2，转运边成本非负，下界为 21。所列流达到下界。"
+  },
+  "d-flow-disconnected": {
+    "status": "infeasible",
+    "max_flow": 0,
+    "explanation": "集合 {s,a} 净供给为 3，从该集合到外部的割容量为 0。"
+  },
+  "d-flow-shortage": {
+    "status": "infeasible",
+    "max_flow": 3,
+    "explanation": "唯一进入 t 的弧容量为 3，低于其需求 4。路由 s-a-t 可送 3。"
+  },
+  "d-flow-parallel": {
+    "status": "optimal",
+    "objective": 8,
+    "optimum_count": 1,
+    "witness": {
+      "s-i-cheap": 1,
+      "s-i-expensive": 1,
+      "i-t": 2
+    },
+    "explanation": "两条同端点弧有独立容量。最便宜的边最多载 1，第二单位须用昂贵弧，两单位再付 i-t 费用。"
+  },
+  "d-flow-circulation": {
+    "status": "optimal",
+    "objective": -2,
+    "optimum_count": 1,
+    "witness": {
+      "s-t": 1,
+      "a-b": 2,
+      "b-a": 2
+    },
+    "explanation": "s-t 承担全部供需。a、b 的守恒要求两条循环弧同流量，每单位循环成本为 -2，取容量上限 2。"
+  },
+  "lp-bounded": {
+    "status": "optimal",
+    "objective": -10,
+    "witness": {
+      "x": 2,
+      "y": 2
+    },
+    "explanation": "目标写成 -2(x+y)-x。由 x+y≤4 和 x≤2 得下界 -10，且在 (2,2) 处达到。"
+  },
+  "lp-unbounded": {
+    "status": "unbounded",
+    "explanation": "x=0 可行，沿方向 d=1 仍满足非负约束，目标 -x 趋于负无穷。"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "优化求解"
+  short_description: "实现并求解已确认的模型，报告可行性、目标值和最优性证据。"
+  default_prompt: "用 $optimization-solver 求解这个已确认的模型，给出可复核的方案和求解状态。"

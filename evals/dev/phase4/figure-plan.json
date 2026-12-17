@@ -1,0 +1,117 @@
+{
+  "case_id": "phase4-practice",
+  "figures": [
+    {
+      "id": "baseline",
+      "purpose": "comparison",
+      "caption": "Feasible paired costs. A dash indicates that the method returned no usable candidate, not zero cost.",
+      "panels": [
+        {
+          "file": "runs/phase3-experiment-b/metrics.csv",
+          "title": "A. Facility location",
+          "scenarios": [
+            {
+              "id": "base",
+              "name": "Nominal"
+            },
+            {
+              "id": "demand-up",
+              "name": "Higher demand"
+            },
+            {
+              "id": "site-capacity",
+              "name": "Lower capacity"
+            }
+          ]
+        },
+        {
+          "file": "runs/phase3-experiment-d/metrics.csv",
+          "title": "B. Network flow",
+          "scenarios": [
+            {
+              "id": "base",
+              "name": "Nominal"
+            },
+            {
+              "id": "edge-reduced",
+              "name": "Weaker arc"
+            },
+            {
+              "id": "node-x-out",
+              "name": "Node offline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demand-scan",
+      "purpose": "parameter-scan",
+      "caption": "Re-optimized B costs at the two recorded demand settings. The segment only connects simulated design points.",
+      "file": "runs/phase3-experiment-b/metrics.csv",
+      "manifest": "runs/phase3-experiment-b/experiment_manifest.json",
+      "scenarios": [
+        "base",
+        "demand-up"
+      ],
+      "path": "/data/customers/0/demand",
+      "xlabel": "First-customer demand (demand units)"
+    },
+    {
+      "id": "sensitivity",
+      "purpose": "sensitivity",
+      "caption": "Morris elementary effects and Sobol total-order indices for the linked analytic response. Bars are the stored bootstrap half-widths.",
+      "morris": "runs/phase3-morris/sensitivity_indices.csv",
+      "sobol": "runs/phase3-sobol/sensitivity_indices.csv"
+    },
+    {
+      "id": "network",
+      "purpose": "network-flow",
+      "caption": "Nominal minimum-cost flow. Arc labels give flow and capacity. Positive and negative node labels give net supply and demand.",
+      "model": "runs/phase2-d/model.json",
+      "result": "runs/phase2-d/solve_result.json",
+      "label_fractions": {"a-y": 0.35, "b-x": 0.65},
+      "positions": {
+        "a": [
+          0,
+          1.8
+        ],
+        "b": [
+          0,
+          0.2
+        ],
+        "x": [
+          1.55,
+          1.8
+        ],
+        "y": [
+          1.55,
+          0.2
+        ],
+        "t": [
+          3.1,
+          1.02
+        ]
+      }
+    },
+    {
+      "id": "utilization",
+      "purpose": "heatmap",
+      "caption": "Nominal optimized arc utilization. Numerical annotations remain readable in grayscale.",
+      "model": "runs/phase2-d/model.json",
+      "result": "runs/phase2-d/solve_result.json"
+    },
+    {
+      "id": "pareto",
+      "purpose": "pareto",
+      "caption": "Nondominated trade-offs between total cost and peak facility utilization over all feasible B assignment patterns. This is a derived two-objective example.",
+      "instance": "evals/dev/b-facility-basic.json"
+    },
+    {
+      "id": "enumeration-trace",
+      "purpose": "convergence",
+      "caption": "Best encountered B cost in the fixed enumeration order. The index counts enumerated assignments and does not represent solver time.",
+      "instance": "evals/dev/b-facility-basic.json"
+    }
+  ]
+}

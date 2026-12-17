@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "case_id": "b-facility-tie",
+  "kind": "facility-location",
+  "data": {
+    "facilities": [
+      {
+        "id": "site-a",
+        "capacity": 5,
+        "opening_cost": 4
+      },
+      {
+        "id": "site-b",
+        "capacity": 5,
+        "opening_cost": 4
+      }
+    ],
+    "customers": [
+      {
+        "id": "zone-1",
+        "demand": 2
+      },
+      {
+        "id": "zone-2",
+        "demand": 3
+      }
+    ],
+    "unit_costs": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  }
+}

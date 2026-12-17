@@ -1,0 +1,13 @@
+fee,method,status,cost,split_orders
+0,Whole,feasible,16,0
+0,Share,feasible,11,1
+2,Whole,feasible,16,0
+2,Share,feasible,13,1
+4,Whole,feasible,16,0
+4,Share,feasible,15,1
+5,Whole,feasible,16,0
+5,Share,feasible,16,1
+6,Whole,feasible,16,0
+6,Share,feasible,17,1
+8,Whole,feasible,16,0
+8,Share,feasible,19,1

@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立复核"
+  short_description: "根据原始证据复算模型与实验结果，定位图表和论文中的结论偏差。"
+  default_prompt: "用 $reviewer 根据原始证据核对这份结果，指出影响结论的问题和修改建议。"

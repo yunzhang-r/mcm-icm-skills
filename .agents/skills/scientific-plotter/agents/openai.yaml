@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研绘图"
+  short_description: "从已核验的实验与求解记录生成可编辑科研图表，保留数据来源和渲染预览。"
+  default_prompt: "用 $scientific-plotter 根据已有数据选择、绘制并核查科研图表。"

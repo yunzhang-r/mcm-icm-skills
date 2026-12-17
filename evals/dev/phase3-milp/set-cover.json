@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "case_id": "set-cover",
+  "kind": "mixed-integer-linear",
+  "data": {
+    "sense": "min",
+    "variables": [
+      {
+        "id": "a",
+        "lower": 0,
+        "upper": 1,
+        "integer": true
+      },
+      {
+        "id": "b",
+        "lower": 0,
+        "upper": 1,
+        "integer": true
+      },
+      {
+        "id": "c",
+        "lower": 0,
+        "upper": 1,
+        "integer": true
+      },
+      {
+        "id": "d",
+        "lower": 0,
+        "upper": 1,
+        "integer": true
+      }
+    ],
+    "objective": [
+      4,
+      3,
+      2,
+      6
+    ],
+    "constraints": [
+      {
+        "id": "r1",
+        "coefficients": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "sense": "ge",
+        "rhs": 1
+      },
+      {
+        "id": "r2",
+        "coefficients": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "sense": "ge",
+        "rhs": 1
+      },
+      {
+        "id": "r3",
+        "coefficients": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "sense": "ge",
+        "rhs": 1
+      },
+      {
+        "id": "r4",
+        "coefficients": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "sense": "ge",
+        "rhs": 1
+      }
+    ]
+  }
+}

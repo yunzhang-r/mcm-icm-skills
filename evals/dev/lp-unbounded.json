@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "lp-unbounded",
+  "kind": "linear-program",
+  "data": {
+    "sense": "min",
+    "variables": [
+      {
+        "id": "x",
+        "lower": 0,
+        "upper": null
+      }
+    ],
+    "objective": [
+      -1
+    ],
+    "constraints": [
+      {
+        "id": "nonnegative",
+        "coefficients": [
+          1
+        ],
+        "sense": "ge",
+        "rhs": 0
+      }
+    ]
+  }
+}

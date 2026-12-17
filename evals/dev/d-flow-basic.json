@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-basic",
+  "kind": "min-cost-flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "supply": 4
+      },
+      {
+        "id": "b",
+        "supply": 2
+      },
+      {
+        "id": "x",
+        "supply": 0
+      },
+      {
+        "id": "y",
+        "supply": 0
+      },
+      {
+        "id": "t",
+        "supply": -6
+      }
+    ],
+    "arcs": [
+      {
+        "id": "a-x",
+        "tail": "a",
+        "head": "x",
+        "capacity": 3,
+        "unit_cost": 1
+      },
+      {
+        "id": "a-y",
+        "tail": "a",
+        "head": "y",
+        "capacity": 4,
+        "unit_cost": 4
+      },
+      {
+        "id": "b-x",
+        "tail": "b",
+        "head": "x",
+        "capacity": 2,
+        "unit_cost": 3
+      },
+      {
+        "id": "b-y",
+        "tail": "b",
+        "head": "y",
+        "capacity": 2,
+        "unit_cost": 1
+      },
+      {
+        "id": "x-t",
+        "tail": "x",
+        "head": "t",
+        "capacity": 4,
+        "unit_cost": 2
+      },
+      {
+        "id": "y-t",
+        "tail": "y",
+        "head": "t",
+        "capacity": 4,
+        "unit_cost": 2
+      },
+      {
+        "id": "x-y",
+        "tail": "x",
+        "head": "y",
+        "capacity": 2,
+        "unit_cost": 1
+      }
+    ]
+  }
+}

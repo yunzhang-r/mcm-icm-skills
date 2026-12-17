@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "case_id": "phase3-bd-data",
+  "sources": [
+    {
+      "id": "b-facility-csv",
+      "classification": "synthetic",
+      "path": "evals/dev/phase3-data/b-facilities.csv",
+      "origin": "Phase 3 合成开发集，基于 Phase 2 b-facility-basic.json 的容量与开设成本。",
+      "license": "项目合成测试数据",
+      "evidence": "改用千分运力单位，加入一条重复、一条缺失成本与一条越界记录。缺失成本由开发集预设填补值 5 对照验证。"
+    },
+    {
+      "id": "d-arc-json",
+      "classification": "synthetic",
+      "path": "evals/dev/phase3-data/d-arcs.json",
+      "origin": "Phase 3 合成开发集，基于 Phase 2 d-flow-basic.json 的弧数据。",
+      "license": "项目合成测试数据",
+      "evidence": "容量改用百分之一运力单位，加入一条重复和一条缺失容量。"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "b-facilities",
+      "source_id": "b-facility-csv",
+      "key": [
+        "id"
+      ],
+      "duplicate_policy": "drop-identical",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "input_unit": "id",
+          "unit": "id",
+          "factor": 1,
+          "missing": "error",
+          "outlier": "error"
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "input_unit": "milli_capacity_unit",
+          "unit": "capacity_unit",
+          "factor": 0.001,
+          "min": 0,
+          "max": 20,
+          "missing": "error",
+          "outlier": "drop"
+        },
+        {
+          "name": "opening_cost",
+          "type": "integer",
+          "input_unit": "cost_unit",
+          "unit": "cost_unit",
+          "factor": 1,
+          "min": 0,
+          "max": 50,
+          "missing": "fill",
+          "outlier": "error",
+          "fill": 5
+        }
+      ]
+    },
+    {
+      "id": "d-arcs",
+      "source_id": "d-arc-json",
+      "key": [
+        "id"
+      ],
+      "duplicate_policy": "drop-identical",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "input_unit": "id",
+          "unit": "id",
+          "factor": 1,
+          "missing": "error",
+          "outlier": "error"
+        },
+        {
+          "name": "tail",
+          "type": "string",
+          "input_unit": "id",
+          "unit": "id",
+          "factor": 1,
+          "missing": "error",
+          "outlier": "error"
+        },
+        {
+          "name": "head",
+          "type": "string",
+          "input_unit": "id",
+          "unit": "id",
+          "factor": 1,
+          "missing": "error",
+          "outlier": "error"
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "input_unit": "centi_flow_unit",
+          "unit": "flow_unit",
+          "factor": 0.01,
+          "min": 0,
+          "max": 20,
+          "missing": "drop",
+          "outlier": "error"
+        },
+        {
+          "name": "unit_cost",
+          "type": "integer",
+          "input_unit": "cost_per_flow_unit",
+          "unit": "cost_per_flow_unit",
+          "factor": 1,
+          "min": -20,
+          "max": 20,
+          "missing": "error",
+          "outlier": "error"
+        }
+      ]
+    }
+  ],
+  "bibliography": [
+    {
+      "id": "Herman2017",
+      "title": "SALib: An open-source Python library for Sensitivity Analysis",
+      "authors": [
+        "Jon Herman",
+        "Will Usher"
+      ],
+      "year": 2017,
+      "doi": "10.21105/joss.00097",
+      "snapshot": "evals/dev/phase3-data/salib-joss-metadata.json"
+    }
+  ],
+  "searches": [
+    {
+      "id": "salib-bibliography",
+      "query": "10.21105/joss.00097",
+      "scope": "JOSS 发布页的论文标识、标题、作者和年份",
+      "status": "completed",
+      "notes": "已保存最低限度发布页元数据；仅核对书目身份。"
+    },
+    {
+      "id": "external-observations",
+      "query": "设施或网络的公开观测数据与使用许可",
+      "scope": "合成开发阶段外的独立数据来源",
+      "status": "pending",
+      "notes": "本次只处理本地合成数据。后续明示需要的地区、时期和指标后再检索。"
+    }
+  ]
+}

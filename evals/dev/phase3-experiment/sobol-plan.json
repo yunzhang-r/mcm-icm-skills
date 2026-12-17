@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "linear-response",
+  "method": "sobol",
+  "seed": 20261206,
+  "sample_size": 128,
+  "independent": true,
+  "distribution": "uniform",
+  "deterministic": true,
+  "assumptions": "自建数学测试。x 与 y 独立均匀分布于 [0, 1]，响应是确定性的 x+2y。已知第一阶与总效应理论比为 1:4。",
+  "parameters": [
+    {
+      "name": "x",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "y",
+      "lower": 0,
+      "upper": 1
+    }
+  ],
+  "script": "evals/dev/phase3-experiment/linear-response.py",
+  "timeout_seconds": 15
+}

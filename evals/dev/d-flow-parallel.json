@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-parallel",
+  "kind": "min-cost-flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "supply": 2
+      },
+      {
+        "id": "i",
+        "supply": 0
+      },
+      {
+        "id": "t",
+        "supply": -2
+      }
+    ],
+    "arcs": [
+      {
+        "id": "s-i-cheap",
+        "tail": "s",
+        "head": "i",
+        "capacity": 1,
+        "unit_cost": 1
+      },
+      {
+        "id": "s-i-expensive",
+        "tail": "s",
+        "head": "i",
+        "capacity": 2,
+        "unit_cost": 5
+      },
+      {
+        "id": "i-t",
+        "tail": "i",
+        "head": "t",
+        "capacity": 3,
+        "unit_cost": 1
+      }
+    ]
+  }
+}

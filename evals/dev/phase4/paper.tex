@@ -1,0 +1,106 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.9in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Capacity Decisions Under Disturbance}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Team \# 0000000}
+\fancyhead[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\putfig}[1]{\centering\includegraphics[width=.98\linewidth]{figures/#1.pdf}}
+\input{claim_values.tex}
+
+\begin{document}
+\input{summary.tex}
+\clearpage
+\section{Tasks, data, and scope}\label{sec:problem}
+The B exercise asks which candidate facilities should open and which single facility should serve each customer. It requires complete coverage at minimum cost under per-site capacities. The D exercise asks how to route a fixed supply through directed arcs to meet demand, minimize additive costs, and test capacity disturbances. The data come from the project development fixtures \cite{devfixtures}. We treat capacities, loads and costs as integer fixture units. We assume unit shipment costs and fixed opening costs, known node balances, and fully prescribed arcs. We neither estimate a real demand distribution nor infer the probability of a disruption.
+
+\section{Mathematical formulation}\label{sec:formulation}
+For facilities \(i\in I\) and customers \(j\in J\), let \(y_i\) indicate opening and \(x_{ij}\) indicate assignment. Here \(f_i\) is the fixed opening cost, \(d_j\) the demand, \(U_i\) the capacity, and \(c_{ij}\) the cost per unit of demand.
+\begin{align}
+ \min_{x,y}\quad &\sum_{i\in I} f_i y_i +\sum_{i\in I}\sum_{j\in J} d_j c_{ij}x_{ij}, \label{eq:bobj}\\
+ \sum_{i\in I}x_{ij}&=1\quad(j\in J), &
+ \sum_{j\in J}d_jx_{ij}&\le U_i y_i\quad(i\in I), \quad x_{ij}\le y_i.
+ \label{eq:bcon}
+\end{align}
+Both \(x_{ij}\) and \(y_i\) are binary. Assignment is indivisible and a closed facility cannot serve any customer.
+
+For the directed graph \((V,A)\), \(q_e\) is the integer flow on arc \(e\), \(u_e\) is its capacity, \(c_e\) its cost per unit of flow, and \(b_v\) is net supply at node \(v\). Positive \(b_v\) denotes supply.
+\begin{align}
+ \min_q\quad & \sum_{e\in A} c_e q_e,\quad 0\le q_e\le u_e, \label{eq:dobj}\\
+ \sum_{e\in\delta^+(v)}q_e-\sum_{e\in\delta^-(v)}q_e&=b_v \quad (v\in V),\qquad \sum_{v\in V} b_v=0.
+ \label{eq:dcon}
+\end{align}
+The sets \(\delta^+(v)\) and \(\delta^-(v)\) contain outgoing and incoming arcs. Flow capacities restrict routing without changing the node balances.
+
+\clearpage
+\section{Solution and paired experiments}\label{sec:results}
+OpenAI Codex assisted with preparation of the draft and scripts \cite{codex}. We used CP-SAT for Equations~\ref{eq:bobj}--\ref{eq:bcon} and the minimum-cost flow backend for Equations~\ref{eq:dobj}--\ref{eq:dcon} \cite{ortools}. The greedy baseline is a reference policy and provides no optimality certificate. For the B case we enumerated feasible assignments. Opening costs are nonnegative, so unused facilities cannot improve the objective. The D reviewer checked capacity and conservation, recomputed cost, and checked for a negative-cost residual cycle. In the node-offline scenario a capacity cut supplies an independent infeasibility argument.
+
+\begin{table}[ht]
+\centering
+\caption{Paired costs in fixture cost units. A dash indicates an unavailable cost.}
+\label{tab:costs}
+\begin{tabular}{@{}lllrr@{}}
+\toprule Case & Scenario & Optimized status & Baseline & Optimized\\
+\midrule
+B & Nominal & Optimal & \BBase & \BOpt\\
+B & Higher demand & Optimal & \BDemandBase & \BDemand\\
+D & Nominal & Optimal & \DBase & \DOpt\\
+D & Weaker arc & Optimal & \DStressBase & \DStress\\
+D & Node offline & Infeasible & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B nominal baseline: \BBase{} cost units. B higher-demand baseline: \BDemandBase{} cost units. B higher-demand optimum: \BDemand{} cost units. D nominal baseline: \DBase{} cost units. D weaker-arc baseline: \DStressBase{} cost units. D weaker-arc optimum: \DStress{} cost units. Each paired cost comes from the same scenario snapshot and repetition. We compare costs conditional on both methods returning a usable solution. A missing result supplies no evidence of a cost reduction, and a greedy search failure does not imply infeasibility. Figure~\ref{fig:baseline} displays the paired results.
+
+\begin{figure}[ht]
+\putfig{baseline}
+\caption{Paired baseline and re-optimized costs for selected B and D scenarios. Heights start at zero. The node-offline scenario has no usable cost from either method.}
+\label{fig:baseline}
+\end{figure}
+
+\clearpage
+\section{Network and sensitivity evidence}\label{sec:sensitivity}
+Figure~\ref{fig:flow} shows the nominal D routing. The numbers on the arcs are flow and capacity in flow units. Figure~\ref{fig:sensitivity} uses a separate analytic fixture. For independent \(X,Y\sim U(0,1)\), the response is \(X+2Y\). Its Morris effects have magnitudes 1 and 2. The variance contribution ratio of \(X:Y\) is \(1:4\). The SALib study \cite{salib} uses the stored bootstrap half-widths. Sobol total-order estimate for X: \SobolX{}. Sobol total-order estimate for Y: \SobolY{}. These estimates check the implementation on a known response, and do not measure risk in either optimization case.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.79\linewidth]{figures/network.pdf}
+\caption{Nominal network flow and available capacity by directed arc. Dashed arcs have zero flow.}
+\label{fig:flow}
+\end{figure}
+\begin{figure}[ht]
+\putfig{sensitivity}
+\caption{Morris magnitude and Sobol total-order diagnostics for the analytic fixture. Bars use half-widths stored by the analyses.}
+\label{fig:sensitivity}
+\end{figure}
+
+\clearpage
+\section{Interpretation, limitations, and conclusion}\label{sec:limits}
+Re-optimization reassigns decisions after inputs change. In contrast, fixed-solution evaluation checks the stored nominal decision against the perturbed constraints without recourse. Under the weaker-arc scenario the nominal flow on \(x\) to \(t\) exceeds the revised capacity. The scenario is solvable after rerouting, so the fixed decision's violation does not establish model infeasibility. For the separate node-offline scenario, capacity entering \(t\) is less than its demand. That cut rules out every feasible flow.
+
+The B scan in Figure~\ref{fig:scan} compares discrete design points; we draw no conclusion about unobserved values. Synthetic inputs and small case sizes support checking the pipeline and revealing failure modes. They cannot establish real-world forecasting accuracy, robustness probabilities, or general algorithm speed. An operational report should add justified ranges, held-out observations, and scaling tests before declaring superiority.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.65\linewidth]{figures/demand-scan.pdf}
+\caption{Re-optimized B cost at the two evaluated demand settings. The dashed connector serves as a visual guide only.}
+\label{fig:scan}
+\end{figure}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\section*{Report on Use of AI}
+\textbf{Tool and scope.} OpenAI Codex, using a GPT-6-based agent, assisted with the December 2026 practice artifact: organization, English drafting, mathematical notation, plotting and review scripts, and preparation of this disclosure \cite{codex}. The development objective and scenario definitions were supplied by the project.
+
+\textbf{Representative request and use.} The project requested graphical outputs from the stored experiment metrics, an English practice paper, a compiled PDF, and independent checking of the reported values. Codex proposed the comparative layout and draft text. The deliverables contain the implemented figure plan, data-bound LaTeX and checks. The workflow keeps generated prose traceable to the measured results and discloses the use of AI in the manuscript itself.
+
+\textbf{Verification.} Numerical claims were taken from versioned solver records and experiment metrics. Independent enumeration, capacity and flow checks, and source-to-claim comparisons were used to check those outputs. Plot inputs and published claims are recorded in the accompanying run manifests. The bibliography metadata were checked against the cited publisher or project sources.
+
+\textbf{Boundary.} This report concerns a synthetic practice exercise. Its source, build log and verification artifacts are retained. Any future competition version needs fresh team verification of data, citations, assumptions, submission rules and all AI use.
+\end{document}

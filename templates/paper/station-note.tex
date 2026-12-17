@@ -1,0 +1,97 @@
+\input{station-layout.tex}
+\begin{document}
+
+\section*{Five checks before the morning commute}
+\textbf{A station screening exercise using Philadelphia's Indego trips}
+
+\bigskip
+\textbf{Summary}
+
+A field supervisor can check five bike stations before the morning rush.
+Should the crew start with the busiest ones? We use five weekdays of
+Philadelphia trip records, June 3--7, 2024, to compare two ways of spending
+the same five checks. One ranks stations by departures. The other gives
+credit for bikes that riders bring back during the hour.
+
+The distinction changes where the crew goes. From 08:00 to 09:00, 23rd
+\& South (3032) led all \Candidates{} stations with \BusyOut{} departures.
+Its \BusyBack{} returns reduced net outflow to \BusyNet{}, placing it
+eighth. Point Breeze \& Tasker (3053) rose from seventh to third with
+\TaskOut{} departures and just \TaskBack{} returns. If the aim is to check
+where trips draw down supply, we would visit 3053 ahead of 3032.
+
+\medskip
+\textbf{Four clear choices and one decision}
+
+Under the net rule, 3164, 3203, 3053 and 3030 take the first four slots.
+Two stations, 3012 and 3034, each recorded 22 more departures than returns.
+Use the latest count of available bikes to assign the fifth slot to the
+one with fewer bikes. This saves a sixth visit without pretending that
+the trip records break the tie.
+
+Timing matters. Moving the hour to \EarlyWindow{} brings 3032 back into
+the list with a net outflow of \EarlyNet{}. \WindowFinding{}
+The supervisor should fix the hour of interest before choosing stations.
+
+\medskip
+\textbf{What a check can establish}
+
+Trips show where recorded rides began and ended. They cannot tell us how
+many people found an empty station and walked away. We propose a list
+for inspection. Deciding how many bikes to move requires inventory,
+capacity and dispatch records.
+
+\bigskip
+\hrule
+\medskip
+\emph{Practice study using historical data. The five visits are an assumed
+budget. This is not a current dispatch order or an official contest entry.}
+
+\clearpage
+\input{station-results.tex}
+\clearpage
+\section*{Memo to the morning supervisor}
+\textbf{Subject \quad How to assign five station checks}
+
+For a morning like June 3--7, 2024, confirm the hour you want to cover
+and check that the station IDs still refer to operating locations.
+If a station has moved or closed, refresh the data before sending a crew.
+
+\textbf{For 08:00--09:00,} put 3164, 3203, 3053 and 3030 on the list.
+Reserve one slot for 3012 or 3034. Each recorded 22 more departures
+than returns over the five mornings. Check their current bike counts
+and visit the one with fewer bikes. If counts match, choose the shorter
+detour. If the feed is stale, call for a count before assigning the last
+visit. Sending staff to both would cost one extra stop.
+
+\textbf{If the target is \EarlyWindow{},} change the list.
+\EarlyAction{} In particular, include 3032 even though it fell outside
+the later list.
+
+\textbf{On site,} log the time, bikes available and open docks. Give
+confirmed shortages priority over the historical ranking. A high trip
+count alone gives no reason to load a truck. The five slots limit the
+number of visits. The crew must still check travel times.
+
+\bigskip
+\hrule
+\medskip
+\textbf{Source and verification note}
+
+The City of Philadelphia and its partners publish anonymized trip
+records through Indego~\cite{indego}. We used the 2024 second-quarter
+file and station labels dated October 15, 2026. We joined by ID and
+did not use later operating status to select historical stations.
+The weekly extract contains 24,920 trips with at least one endpoint
+in the five days. A second count directly from the archive reproduced
+each station's totals and ranks.
+
+\begin{thebibliography}{1}
+\bibitem{indego} Indego. \emph{Data}. Trip data and station table.
+https://www.rideindego.com/about/data/. Accessed December 16, 2026.
+\end{thebibliography}
+
+\textbf{AI disclosure.} OpenAI Codex drafted this practice note, wrote
+the counting and plotting code and checked the output. A team should
+verify the visit budget, site conditions and conclusions before use.
+\end{document}

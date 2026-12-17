@@ -1,0 +1,4 @@
+interface:
+  display_name: "数学建模"
+  short_description: "从题意选择模型、推导公式，用小例子解释关键假设如何改变决策。"
+  default_prompt: "用 $mathematical-modeler 比较适合这道题的模型，说明哪些条件会改变选择。"

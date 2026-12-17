@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-circulation",
+  "kind": "min-cost-flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "supply": 1
+      },
+      {
+        "id": "a",
+        "supply": 0
+      },
+      {
+        "id": "b",
+        "supply": 0
+      },
+      {
+        "id": "t",
+        "supply": -1
+      }
+    ],
+    "arcs": [
+      {
+        "id": "s-t",
+        "tail": "s",
+        "head": "t",
+        "capacity": 1,
+        "unit_cost": 2
+      },
+      {
+        "id": "a-b",
+        "tail": "a",
+        "head": "b",
+        "capacity": 2,
+        "unit_cost": -3
+      },
+      {
+        "id": "b-a",
+        "tail": "b",
+        "head": "a",
+        "capacity": 2,
+        "unit_cost": 1
+      }
+    ]
+  }
+}

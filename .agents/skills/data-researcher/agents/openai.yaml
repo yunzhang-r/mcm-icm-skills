@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据与文献研究"
+  short_description: "从台账提取参数、换算单位，追溯数据和文献来源并清洗数据。"
+  default_prompt: "用 $data-researcher 从这份原表提取我需要的参数，注明单位、换算依据和缺失信息。"

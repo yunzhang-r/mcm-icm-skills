@@ -1,0 +1,74 @@
+% Two pages at a 6.6-inch text width. Use the matching counts and table.
+\section*{Which stations move up when bikes come back?}
+
+We give a crew five checks, each using one slot. A simple benchmark sends
+the crew to the five stations with the most departures. That rule is easy
+to apply, but a busy station can also receive many bikes. To screen for a
+draw on supply, we subtract returns from departures at each station. We
+rank larger differences first and give equal values the same rank.
+
+\textbf{Count the two ends separately.}
+We pool five local mornings, June 3--7, 2024, across the \Candidates{}
+physical station IDs seen at any hour that week. A departure at 07:50
+and a return at 08:02 contribute only the return to the 08:00--09:00
+window. We include the opening minute and exclude the closing minute.
+For each rule the same stations compete for the same five slots.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{priority.pdf}
+\caption{Philadelphia, 08:00--09:00. Each row reaches the first five ranks
+under at least one rule. Circles show departure ranks and squares show net
+ranks. The two squares at rank five compete for one check. At 3203 the
+markers coincide. Out and Back count departures and returns.}
+\label{fig:priority}
+\end{figure}
+
+\textbf{The busiest station drops out.}
+In Figure~\ref{fig:priority}, 23rd \& South (3032) has \BusyOut{}
+departures but \BusyBack{} returns. Its net outflow of \BusyNet{} ranks
+eighth. Point Breeze \& Tasker (3053) has only \TaskOut{} departures,
+yet just \TaskBack{} returns. Its net outflow of \TaskNet{} puts it third.
+Choosing 3053 over 3032 follows from the screening objective. It does
+not tell us which station had fewer bikes at 08:00.
+
+\textbf{One total hides two patterns.}
+At each station tied for the final slot, departures exceeded returns
+by 22. From Monday through Friday the daily net counts were
+\DailyA{} at 3012 and \DailyB{} at 3034. The zero on Wednesday means
+that returns matched departures. Five mornings give us little reason
+to favor either station on a future weekday.
+
+\clearpage
+\section*{Does an earlier hour change the list?}
+
+We moved the hour to \EarlyWindow{} while keeping the five dates, station
+IDs, rule and capacity fixed. Table~\ref{tab:window} includes every station
+that could receive a check in either window. \WindowFinding{}
+
+\begin{table}[ht]
+\centering
+\input{window.tex}
+\caption{Philadelphia, June 3--7. Net outflow in trips over five mornings. At \EarlyWindow{},
+the fifth slot requires \EarlyCut{} net departures. An \emph{in} station
+gets a slot. A \emph{tie} needs a choice at the cutoff. An \emph{out} station
+has a measured score below the cutoff. A zero would mean equal counts.}
+\label{tab:window}
+\end{table}
+
+\textbf{Why 3032 changes sides.}
+In the earlier hour we count \EarlyOut{} departures and \EarlyBack{}
+returns at 3032. The difference of \EarlyNet{} puts it at rank
+\EarlyRank{}. \EarlyReason{}
+
+\textbf{What the counts omit.}
+For 08:00--09:00 the physical stations account for \PhysicalOut{}
+departures and \PhysicalBack{} returns. We keep the physical end of
+each trip even if the other end is virtual. We cannot assign the
+\VirtualBack{} virtual returns to a street address. As a stress check,
+if three belonged to a station tied at 22, its score would fall to 19,
+below the next station at 20. We have no basis for assigning them that way.
+
+The totals describe recorded trips. A station could run out of bikes
+before the hour ends and receive many returns later. A net count would
+miss that interruption. Current inventory takes precedence over this list.

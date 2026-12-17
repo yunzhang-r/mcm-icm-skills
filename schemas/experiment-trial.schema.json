@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "repetition": {
+      "type": "integer"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "outcome": {
+      "enum": [
+        "optimal",
+        "feasible",
+        "local_optimum",
+        "infeasible",
+        "unbounded",
+        "unknown",
+        "timeout",
+        "tool_unavailable",
+        "input_error",
+        "solver_error"
+      ]
+    },
+    "objective": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "solution": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "instance_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "returncode": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "detail": {
+      "type": "string",
+      "minLength": 1
+    },
+    "backend_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_seed": {
+      "type": "integer"
+    },
+    "solver_seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "solver_seed_source": {
+      "enum": [
+        "native_report",
+        "native_unreported",
+        "external_argument",
+        "deterministic_baseline",
+        "not_run"
+      ]
+    }
+  },
+  "required": [
+    "scenario_id",
+    "method",
+    "repetition",
+    "seed",
+    "outcome",
+    "objective",
+    "solution",
+    "instance_sha256",
+    "returncode",
+    "duration_seconds",
+    "detail",
+    "backend_path"
+  ],
+  "additionalProperties": false
+}

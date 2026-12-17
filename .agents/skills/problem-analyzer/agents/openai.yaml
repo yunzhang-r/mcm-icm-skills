@@ -1,0 +1,4 @@
+interface:
+  display_name: "赛题分析"
+  short_description: "逐问定位原文、硬约束和交付要求，区分题意与待确认的假设。"
+  default_prompt: "用 $problem-analyzer 找出这道题的硬约束和歧义，标出原文位置，先不建模。"

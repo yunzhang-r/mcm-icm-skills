@@ -1,0 +1,18 @@
+{
+  "assumptions": [],
+  "links": [
+    {
+      "model_item": "逐弧整数流量及方向和容量",
+      "requirement_ids": [
+        "D1",
+        "C1"
+      ]
+    },
+    {
+      "model_item": "节点的逐点守恒",
+      "requirement_ids": [
+        "C2"
+      ]
+    }
+  ]
+}

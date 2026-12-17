@@ -1,0 +1,11 @@
+numpy>=2,<3
+scipy>=1.14,<2
+ortools>=9.12,<10
+networkx>=3.4,<4
+pytest>=8,<10
+jsonschema>=4.23,<5
+pandas>=2,<4
+openpyxl>=3.1,<4
+SALib>=1.5,<2
+matplotlib>=3.9,<4
+pypdf>=6,<7

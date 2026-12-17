@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-disconnected",
+  "kind": "min-cost-flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "supply": 3
+      },
+      {
+        "id": "a",
+        "supply": 0
+      },
+      {
+        "id": "b",
+        "supply": 0
+      },
+      {
+        "id": "t",
+        "supply": -3
+      }
+    ],
+    "arcs": [
+      {
+        "id": "s-a",
+        "tail": "s",
+        "head": "a",
+        "capacity": 3,
+        "unit_cost": 1
+      },
+      {
+        "id": "b-t",
+        "tail": "b",
+        "head": "t",
+        "capacity": 3,
+        "unit_cost": 1
+      }
+    ]
+  }
+}

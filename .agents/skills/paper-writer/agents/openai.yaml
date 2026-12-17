@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文写作"
+  short_description: "根据原始证据撰写英文建模论文，管理引用和 AI 披露并实际编译。"
+  default_prompt: "用 $paper-writer 把经核验的建模结果写成带证据追踪的论文。"

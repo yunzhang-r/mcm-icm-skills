@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "case_id": "d-flow-basic",
+  "subtasks": [
+    {
+      "id": "D1",
+      "statement": "建立满足供需的整数最小费用流模型。",
+      "source": {
+        "start": 31,
+        "end": 31
+      },
+      "acceptance": [
+        "写出流量、容量上限、节点流守恒及成本目标。"
+      ]
+    },
+    {
+      "id": "D2",
+      "statement": "报告各弧流量、总费用与逐节点核对。",
+      "source": {
+        "start": 32,
+        "end": 32
+      },
+      "acceptance": [
+        "对每个节点重算流出减流入。",
+        "独立计算弧流量与单位费乘积之和。"
+      ]
+    },
+    {
+      "id": "D3",
+      "statement": "提供独立最优性依据或可得的不可行证据。",
+      "source": {
+        "start": 33,
+        "end": 33
+      },
+      "acceptance": [
+        "区分可行性核验、全局最优性和不可行性证据。"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "statement": "流量为整数。只允许表中方向，弧流量上限为表列容量。",
+      "source": {
+        "start": 3,
+        "end": 3
+      }
+    },
+    {
+      "id": "C2",
+      "statement": "节点流出量减流入量等于其净供给，需求节点净供给为负。",
+      "source": {
+        "start": 7,
+        "end": 7
+      }
+    }
+  ],
+  "data_needs": [
+    {
+      "id": "I1",
+      "description": "节点净供给表",
+      "unit": "货物单位"
+    },
+    {
+      "id": "I2",
+      "description": "有向弧端点与独立弧 ID",
+      "unit": "标识"
+    },
+    {
+      "id": "I3",
+      "description": "逐弧容量",
+      "unit": "货物单位"
+    },
+    {
+      "id": "I4",
+      "description": "逐弧单位费用",
+      "unit": "合成货币单位/货物单位"
+    }
+  ],
+  "ambiguities": []
+}

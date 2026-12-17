@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "case_id": "b-facility-basic",
+  "instance": "evals/dev/b-facility-basic.json",
+  "approval": {
+    "status": "development_fixture",
+    "by": null,
+    "note": "合成开发集。情景值仅用于测试。"
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "kind": "baseline"
+    },
+    {
+      "id": "optimized",
+      "kind": "phase2"
+    }
+  ],
+  "repetitions": 2,
+  "base_seed": 20261206,
+  "timeout_seconds": 30,
+  "scenarios": [
+    {
+      "id": "base",
+      "kind": "base",
+      "reason": "原题合成参数作为配对基准。",
+      "changes": []
+    },
+    {
+      "id": "demand-up",
+      "kind": "ofat",
+      "reason": "第一个需求点由 2 增加到 4。检验需求冲击对选址的影响。",
+      "changes": [
+        {
+          "path": "/data/customers/0/demand",
+          "op": "add",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "site-capacity",
+      "kind": "ofat",
+      "reason": "第一个设施容量从 4 减少为 2。表示单点服务能力下降。",
+      "changes": [
+        {
+          "path": "/data/facilities/0/capacity",
+          "op": "set",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "shipping-cost",
+      "kind": "ofat",
+      "reason": "第一条供给线路的单位费用乘 3，以测试价格变化。",
+      "changes": [
+        {
+          "path": "/data/unit_costs/0/0",
+          "op": "scale",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "demand-mc",
+      "kind": "monte-carlo",
+      "reason": "第二个需求点在 2 至 4 的整数区间均匀抽样。该区间为覆盖边界的合成假设。",
+      "changes": [
+        {
+          "path": "/data/customers/1/demand",
+          "op": "uniform",
+          "value": [
+            2,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}
